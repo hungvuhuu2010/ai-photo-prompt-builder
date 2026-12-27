@@ -1,0 +1,106 @@
+{
+  "lighting": [
+    {
+      "label": "Ánh sáng tự nhiên mềm (Soft natural light)",
+      "value": "soft natural light"
+    },
+    {
+      "label": "Giờ vàng (Golden hour lighting)",
+      "value": "golden hour lighting"
+    },
+    {
+      "label": "Ánh sáng studio (Studio lighting)",
+      "value": "controlled studio lighting"
+    },
+    {
+      "label": "Ánh sáng điện ảnh tương phản (Dramatic cinematic lighting)",
+      "value": "dramatic cinematic lighting"
+    },
+    {
+      "label": "Ánh sáng khuếch tán (Diffused lighting)",
+      "value": "soft diffused lighting"
+    },
+    {
+      "label": "Ánh sáng ngược (Backlighting)",
+      "value": "backlighting"
+    }
+  ],
+  "camera": [
+    {
+      "label": "Cận cảnh (Close-up)",
+      "value": "close-up shot"
+    },
+    {
+      "label": "Trung cảnh (Medium shot)",
+      "value": "medium shot"
+    },
+    {
+      "label": "Toàn thân (Full-body shot)",
+      "value": "full-body shot"
+    },
+    {
+      "label": "Góc rộng (Wide-angle shot)",
+      "value": "wide-angle shot"
+    },
+    {
+      "label": "Góc từ trên cao (High-angle shot)",
+      "value": "high-angle shot"
+    },
+    {
+      "label": "Góc thấp (Low-angle shot)",
+      "value": "low-angle shot"
+    },
+    {
+      "label": "Chân dung (Portrait framing)",
+      "value": "portrait framing"
+    }
+  ],
+  "styles": [
+    {
+      "label": "Ảnh chân thực (Photorealistic)",
+      "value": "photorealistic"
+    },
+    {
+      "label": "Điện ảnh (Cinematic)",
+      "value": "cinematic visual style"
+    },
+    {
+      "label": "Ảnh thời trang (Fashion editorial)",
+      "value": "high-end fashion editorial photography"
+    },
+    {
+      "label": "Minh họa (Illustration)",
+      "value": "detailed digital illustration"
+    },
+    {
+      "label": "Hoạt hình Nhật (Anime)",
+      "value": "anime-inspired illustration"
+    },
+    {
+      "label": "Kết xuất 3D (3D render)",
+      "value": "high-quality 3D render"
+    }
+  ],
+  "aspectRatios": [
+    {
+      "label": "Vuông — 1:1",
+      "value": "1:1"
+    },
+    {
+      "label": "Ngang — 3:2",
+      "value": "3:2"
+    },
+    {
+      "label": "Dọc — 4:5",
+      "value": "4:5"
+    },
+    {
+      "label": "Dọc — 9:16",
+      "value": "9:16"
+    },
+    {
+      "label": "Ngang — 16:9",
+      "value": "16:9"
+    }
+  ]
+}

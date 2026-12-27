@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tạo prompt cho AI tạo ảnh">
+  <title>Tạo prompt cho AI tạo hình ảnh</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-container">
+      <h1>Tạo prompt cho AI tạo hình ảnh</h1>
+    </div>
+  </header>
+
+  <div class="app-container">
+    <nav class="app-tabs" aria-label="Điều hướng">
+      <button class="tab-btn active" type="button" data-tab="builder">Tạo Prompt</button>
+      <button class="tab-btn" type="button" data-tab="guide">Hướng dẫn</button>
+    </nav>
+
+    <main class="main-content">
+      <section id="builder" class="tab-content active">
+        <form id="promptForm" class="card" autocomplete="off">
+          <div class="section-title">
+            <span class="section-number">1</span>
+            <div>
+              <h2>Thông tin hình ảnh</h2>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label for="subject">Chủ thể chính <span aria-hidden="true">*</span></label>
+              <input id="subject" name="subject" type="text" placeholder="Ví dụ: Một cô gái Việt Nam" required>
+            </div>
+            <div class="form-group">
+              <label for="appearance">Đặc điểm ngoại hình</label>
+              <input id="appearance" name="appearance" type="text" placeholder="Ví dụ: tóc dài, nụ cười nhẹ">
+            </div>
+            <div class="form-group">
+              <label for="clothing">Trang phục / vật thể</label>
+              <input id="clothing" name="clothing" type="text" placeholder="Ví dụ: áo dài trắng bằng lụa">
+            </div>
+            <div class="form-group">
+              <label for="action">Hành động / tư thế</label>
+              <input id="action" name="action" type="text" placeholder="Ví dụ: đang bước đi">
+            </div>
+            <div class="form-group">
+              <label for="environment">Bối cảnh</label>
+              <input id="environment" name="environment" type="text" placeholder="Ví dụ: phố cổ Hội An">
+            </div>
+            <div class="form-group">
+              <label for="time">Thời gian / thời tiết</label>
+              <input id="time" name="time" type="text" placeholder="Ví dụ: buổi tối, sau cơn mưa">
+            </div>
+            <div class="form-group">
+              <label for="lighting">Ánh sáng</label>
+              <select id="lighting" name="lighting">
+                <option value="">-- Chọn ánh sáng --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="camera">Góc máy / khung hình</label>
+              <select id="camera" name="camera">
+                <option value="">-- Chọn góc máy --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="style">Phong cách hình ảnh</label>
+              <select id="style" name="style">
+                <option value="">-- Chọn phong cách --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="aspectRatio">Tỷ lệ khung hình</label>
+              <select id="aspectRatio" name="aspectRatio">
+                <option value="">-- Chọn tỷ lệ --</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label for="additional">Yêu cầu bổ sung</label>
+              <textarea id="additional" name="additional" rows="3" placeholder="Ví dụ: giữ đúng đặc điểm văn hóa Việt Nam, hình ảnh tự nhiên, không thêm người..."></textarea>
+            </div>
+            <div class="form-group full-width">
+              <label for="negative">Các yếu tố cần tránh (Negative Prompt)</label>
+              <textarea id="negative" name="negative" rows="2" placeholder="Ví dụ: méo bàn tay, chữ sai, watermark, hình ảnh mờ..."></textarea>
+            </div>
+          </div>
+
+          <div class="action-card" style="margin-top:18px">
+            <button class="button primary large" type="submit">Tạo Prompt</button>
+            <button class="button secondary" id="resetButton" type="button">Đặt lại</button>
+          </div>
+        </form>
+
+        <section class="card result-section">
+          <div class="section-title">
+            <span class="section-number">2</span>
+            <div>
+              <h2>Prompt hoàn chỉnh</h2>
+            </div>
+          </div>
+          <div class="prompt-toolbar">
+            <button class="button primary" id="copyButton" type="button">Sao chép Prompt</button>
+            <button class="button secondary" id="downloadButton" type="button">Tải file TXT</button>
+            <span id="status" class="status-badge" role="status">Chưa tạo prompt</span>
+          </div>
+          <textarea id="generatedPrompt" aria-label="Prompt kết quả" placeholder="Prompt sẽ xuất hiện tại đây..." spellcheck="false"></textarea>
+          
+        </section>
+      </section>
+
+      <section id="guide" class="tab-content">
+        <div class="card">
+          <div class="section-title">
+            <span class="section-number">?</span>
+            <div>
+              <h2>Cách sử dụng</h2>
+              <p>Phiên bản đầu tiên hoạt động trực tiếp trên trình duyệt, không cần API.</p>
+            </div>
+          </div>
+          <ol style="padding-left:22px;line-height:1.9">
+            <li>Nhập chủ thể chính. Đây là trường bắt buộc.</li>
+            <li>Bổ sung ngoại hình, trang phục, hành động và bối cảnh.</li>
+            <li>Chọn phong cách, ánh sáng, góc máy và tỷ lệ ảnh.</li>
+            <li>Nhấn <strong>Tạo Prompt</strong> để ghép dữ liệu vào prompt mẫu.</li>
+            <li>Sao chép prompt và gửi cho AI có khả năng tạo ảnh.</li>
+          </ol>
+          <div class="info-box" style="margin-top:16px">
+            Prompt được thiết kế để AI nhận vai trò chuyên gia prompt hình ảnh, phân tích ngữ cảnh trước, chuyển nội dung sang tiếng Anh tự nhiên và bảo toàn tên riêng/yếu tố văn hóa.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>AI Prompt Builder</p>
+      <p>Phiên bản 1.0 · HTML, CSS và JavaScript</p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
